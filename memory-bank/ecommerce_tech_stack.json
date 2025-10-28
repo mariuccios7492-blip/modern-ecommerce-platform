@@ -1,0 +1,574 @@
+{
+  "site": "Modern E-Commerce Platform",
+  "projectType": "Full-Stack E-Commerce with Immersive Experience",
+  "philosophy": "Opensource-first, performance-optimized, scalable",
+  "created": "2025-01-27",
+  
+  "mainTechStack": {
+    "framework": "Nuxt.js",
+    "frameworkVersion": "3.x",
+    "frontendType": "SSR + SSG Hybrid",
+    "uiLibrary": "Vue.js 3",
+    "language": "TypeScript",
+    "reasoning": "SEO-optimized, excellent DX, Vue ecosystem maturity"
+  },
+  
+  "backend": {
+    "ecommerceEngine": "Medusa.js",
+    "version": "2.x",
+    "description": "Opensource Shopify alternative with headless architecture",
+    "features": [
+      "Product management",
+      "Cart & Checkout",
+      "Order management",
+      "Multi-currency support",
+      "Promotions & Discounts",
+      "Customer management",
+      "Inventory management",
+      "Multi-region support"
+    ],
+    "database": "PostgreSQL 15+",
+    "cache": "Redis 7+",
+    "apiType": "REST + GraphQL",
+    "adminPanel": "Medusa Admin (React-based)"
+  },
+  
+  "cms": {
+    "platform": "Strapi",
+    "version": "4.x",
+    "type": "Headless CMS",
+    "description": "Opensource, customizable content management",
+    "features": [
+      "Content types builder",
+      "Media library",
+      "Internationalization (i18n)",
+      "Role-based access control",
+      "API generation",
+      "Webhooks",
+      "Plugin system"
+    ],
+    "database": "PostgreSQL (shared with Medusa)",
+    "deployment": "Docker container"
+  },
+  
+  "stateManagement": {
+    "library": "Pinia",
+    "version": "2.x",
+    "pattern": "Store modules",
+    "stores": {
+      "cart": "Shopping cart state, items, totals",
+      "auth": "User authentication, session",
+      "checkout": "Checkout flow, shipping, payment",
+      "products": "Product filters, search, cache",
+      "wishlist": "User wishlists",
+      "compare": "Product comparison",
+      "ui": "UI state, modals, notifications"
+    }
+  },
+  
+  "search": {
+    "engine": "MeiliSearch",
+    "version": "1.x",
+    "description": "Lightning-fast opensource search",
+    "features": [
+      "Typo tolerance",
+      "Faceted search",
+      "Instant search",
+      "Geo-search",
+      "Multi-lingual",
+      "Highlighting",
+      "Synonyms"
+    ],
+    "integration": "Medusa plugin",
+    "indexing": "Real-time product indexing"
+  },
+  
+  "payments": {
+    "processor": "Stripe",
+    "fallback": "PayPal",
+    "opensourceAlternative": {
+      "name": "BTCPay Server",
+      "description": "Self-hosted crypto payment processor",
+      "useCase": "Bitcoin/crypto payments"
+    },
+    "medusaPlugins": [
+      "@medusajs/payment-stripe",
+      "@medusajs/payment-paypal"
+    ],
+    "features": [
+      "Credit/Debit cards",
+      "Digital wallets",
+      "Buy now pay later",
+      "Cryptocurrency (optional)"
+    ]
+  },
+  
+  "authentication": {
+    "strategy": "JWT + Session",
+    "provider": "Medusa Auth",
+    "social": {
+      "library": "NextAuth.js",
+      "providers": [
+        "Google OAuth",
+        "GitHub OAuth",
+        "Email/Password"
+      ]
+    },
+    "security": [
+      "bcrypt password hashing",
+      "CSRF protection",
+      "Rate limiting",
+      "2FA support (optional)"
+    ]
+  },
+  
+  "animations": {
+    "libraries": [
+      "GSAP (GreenSock)",
+      "Framer Motion (Vue port)",
+      "Custom RAF implementation",
+      "Lottie (for micro-animations)",
+      "Scroll-triggered animations"
+    ],
+    "features": [
+      "Product image transitions",
+      "Cart animations",
+      "Page transitions",
+      "Loading states",
+      "Success/error feedback",
+      "Parallax effects"
+    ],
+    "composables": [
+      "useScrollAnimation.ts",
+      "usePageTransition.ts",
+      "useCartAnimation.ts",
+      "useProductReveal.ts"
+    ]
+  },
+  
+  "imageOptimization": {
+    "processor": "Sharp",
+    "description": "High-performance Node.js image processing",
+    "cdn": "Self-hosted + Cloudflare",
+    "formats": [
+      "WebP (primary)",
+      "AVIF (progressive)",
+      "JPEG/PNG (fallback)"
+    ],
+    "features": [
+      "Responsive images",
+      "Lazy loading",
+      "Blur placeholder",
+      "Zoom on hover",
+      "Product galleries",
+      "360° view (optional)"
+    ],
+    "optimization": {
+      "thumbnails": "Multiple sizes generated",
+      "compression": "Lossy with quality 85",
+      "caching": "CDN + Browser cache"
+    }
+  },
+  
+  "email": {
+    "service": "Mailgun",
+    "opensourceAlternative": {
+      "name": "Postal",
+      "description": "Self-hosted mail platform"
+    },
+    "templates": {
+      "engine": "MJML",
+      "types": [
+        "Order confirmation",
+        "Shipping updates",
+        "Password reset",
+        "Welcome email",
+        "Abandoned cart",
+        "Newsletter"
+      ]
+    }
+  },
+  
+  "analytics": {
+    "webAnalytics": {
+      "primary": "Plausible Analytics",
+      "description": "Privacy-focused, opensource, GDPR compliant",
+      "selfHosted": true
+    },
+    "ecommerceTracking": {
+      "solution": "Medusa Analytics Plugin",
+      "metrics": [
+        "Conversion rate",
+        "Cart abandonment",
+        "Average order value",
+        "Customer lifetime value",
+        "Product performance"
+      ]
+    },
+    "alternativeTools": [
+      "Matomo (self-hosted)",
+      "Umami (lightweight)",
+      "PostHog (product analytics)"
+    ]
+  },
+  
+  "devEnvironment": {
+    "framework": "Nuxt.js 3",
+    "buildTool": "Vite",
+    "packageManager": "pnpm",
+    "nodeVersion": "20.x LTS",
+    "typescript": true,
+    "linting": {
+      "eslint": "9.x",
+      "prettier": true,
+      "stylelint": true
+    },
+    "testing": {
+      "unit": "Vitest",
+      "e2e": "Playwright",
+      "component": "@nuxt/test-utils"
+    },
+    "features": [
+      "Hot Module Replacement",
+      "TypeScript strict mode",
+      "Auto-imports",
+      "File-based routing",
+      "API routes",
+      "Server middleware"
+    ]
+  },
+  
+  "uiFramework": {
+    "library": "Tailwind CSS",
+    "version": "3.x",
+    "componentLibrary": {
+      "name": "Shadcn-vue",
+      "description": "Accessible, customizable components"
+    },
+    "icons": "Lucide Icons",
+    "fonts": {
+      "system": "Inter (Variable)",
+      "display": "Outfit (Variable)",
+      "mono": "JetBrains Mono"
+    },
+    "features": [
+      "Dark mode support",
+      "Responsive design",
+      "Accessibility (WCAG 2.1 AA)",
+      "Animation utilities",
+      "Custom design tokens"
+    ]
+  },
+  
+  "performance": {
+    "strategies": [
+      "SSR for critical pages",
+      "SSG for static content",
+      "ISR for product pages",
+      "Code splitting",
+      "Dynamic imports",
+      "Image lazy loading",
+      "Font optimization",
+      "Critical CSS inlining"
+    ],
+    "caching": {
+      "cdn": "Cloudflare (Free tier)",
+      "browser": "Service Worker",
+      "api": "Redis cache",
+      "staticAssets": "Aggressive caching"
+    },
+    "metrics": {
+      "targetLCP": "< 2.5s",
+      "targetFID": "< 100ms",
+      "targetCLS": "< 0.1",
+      "lighthouse": "> 90 all categories"
+    }
+  },
+  
+  "seo": {
+    "framework": "@nuxtjs/seo",
+    "features": [
+      "Dynamic meta tags",
+      "Open Graph",
+      "Twitter Cards",
+      "Schema.org markup",
+      "XML sitemap",
+      "Robots.txt",
+      "Canonical URLs"
+    ],
+    "schemaTypes": [
+      "Product",
+      "Offer",
+      "Organization",
+      "BreadcrumbList",
+      "Review",
+      "AggregateRating"
+    ],
+    "contentStrategy": {
+      "blogIntegration": "Strapi CMS",
+      "categoryPages": "SEO-optimized with Medusa",
+      "productDescriptions": "Rich content from CMS"
+    }
+  },
+  
+  "internationalization": {
+    "library": "@nuxtjs/i18n",
+    "strategy": "Domain-based routing",
+    "features": [
+      "Multi-language support",
+      "RTL support",
+      "Currency conversion",
+      "Locale-specific content",
+      "Translated URLs"
+    ],
+    "translation": {
+      "management": "Strapi i18n plugin",
+      "format": "JSON files",
+      "fallback": "English (en-US)"
+    }
+  },
+  
+  "security": {
+    "ssl": "Let's Encrypt (Free)",
+    "headers": {
+      "csp": "Strict Content Security Policy",
+      "hsts": "HTTP Strict Transport Security",
+      "xss": "X-XSS-Protection",
+      "frameOptions": "X-Frame-Options: DENY"
+    },
+    "rateLimit": {
+      "library": "express-rate-limit",
+      "strategy": "IP-based throttling"
+    },
+    "pci": {
+      "compliance": "Via Stripe (PCI DSS Level 1)",
+      "dataStorage": "No card data stored"
+    },
+    "monitoring": {
+      "tool": "Sentry (opensource)",
+      "features": [
+        "Error tracking",
+        "Performance monitoring",
+        "Release tracking"
+      ]
+    }
+  },
+  
+  "deployment": {
+    "strategy": "Docker + Kubernetes",
+    "containerization": {
+      "frontend": "Nuxt.js Docker image",
+      "backend": "Medusa.js Docker image",
+      "cms": "Strapi Docker image",
+      "database": "PostgreSQL Docker image",
+      "cache": "Redis Docker image",
+      "search": "MeiliSearch Docker image"
+    },
+    "orchestration": {
+      "tool": "Kubernetes",
+      "alternative": "Docker Compose (development)",
+      "cloudProvider": "Any (AWS, GCP, DigitalOcean, Hetzner)",
+      "cicd": "GitHub Actions (opensource)"
+    },
+    "cdn": {
+      "provider": "Cloudflare",
+      "alternative": "BunnyCDN (affordable)",
+      "features": [
+        "Edge caching",
+        "DDoS protection",
+        "Image optimization",
+        "SSL/TLS"
+      ]
+    },
+    "monitoring": {
+      "infrastructure": "Prometheus + Grafana",
+      "logging": "Loki + Promtail",
+      "uptime": "Uptime Kuma (self-hosted)"
+    }
+  },
+  
+  "mobileExperience": {
+    "pwa": true,
+    "framework": "@vite-pwa/nuxt",
+    "features": [
+      "Offline support",
+      "Add to home screen",
+      "Push notifications",
+      "Background sync",
+      "Install prompt"
+    ],
+    "nativeAlternative": {
+      "framework": "Capacitor.js",
+      "description": "Optional native app wrapper",
+      "platforms": [
+        "iOS",
+        "Android"
+      ]
+    }
+  },
+  
+  "backoffice": {
+    "admin": "Medusa Admin",
+    "cms": "Strapi Admin",
+    "features": [
+      "Product management",
+      "Order processing",
+      "Customer service",
+      "Inventory tracking",
+      "Analytics dashboard",
+      "Content editing",
+      "Promotion management"
+    ],
+    "access": {
+      "authentication": "Role-based",
+      "roles": [
+        "Super Admin",
+        "Store Manager",
+        "Content Editor",
+        "Customer Support"
+      ]
+    }
+  },
+  
+  "thirdPartyIntegrations": {
+    "shipping": {
+      "library": "@medusajs/fulfillment",
+      "providers": [
+        "Shippo (opensource-friendly API)",
+        "EasyPost",
+        "Custom carrier integration"
+      ]
+    },
+    "inventory": {
+      "system": "Medusa native",
+      "alternative": "Custom integration via API"
+    },
+    "crm": {
+      "opensource": "EspoCRM",
+      "integration": "REST API",
+      "features": [
+        "Customer profiles",
+        "Order history",
+        "Support tickets"
+      ]
+    },
+    "marketing": {
+      "email": "Listmonk (opensource)",
+      "automation": "n8n (opensource workflow automation)",
+      "socialProof": "Custom implementation"
+    }
+  },
+  
+  "accessibility": {
+    "standard": "WCAG 2.1 AA",
+    "testing": "@axe-core/playwright",
+    "features": [
+      "Keyboard navigation",
+      "Screen reader support",
+      "Focus management",
+      "ARIA labels",
+      "Color contrast",
+      "Text scaling"
+    ],
+    "tools": [
+      "axe DevTools",
+      "Lighthouse accessibility audit",
+      "Wave browser extension"
+    ]
+  },
+  
+  "dataPrivacy": {
+    "compliance": [
+      "GDPR",
+      "CCPA",
+      "Cookie consent"
+    ],
+    "consentManagement": {
+      "tool": "Klaro! (opensource)",
+      "features": [
+        "Cookie banner",
+        "Granular consent",
+        "Consent storage",
+        "Privacy policy link"
+      ]
+    },
+    "dataHandling": {
+      "minimization": "Collect only necessary data",
+      "retention": "Configurable retention policies",
+      "deletion": "Right to be forgotten support",
+      "export": "Data export for users"
+    }
+  },
+  
+  "backup": {
+    "database": {
+      "tool": "pg_dump (PostgreSQL native)",
+      "frequency": "Daily automated",
+      "retention": "30 days"
+    },
+    "media": {
+      "tool": "rsync + S3-compatible storage",
+      "frequency": "Continuous sync",
+      "provider": "MinIO (self-hosted) or Backblaze B2"
+    },
+    "recovery": {
+      "rto": "< 1 hour (Recovery Time Objective)",
+      "rpo": "< 24 hours (Recovery Point Objective)",
+      "testing": "Quarterly restore testing"
+    }
+  },
+  
+  "notableTechnicalChoices": {
+    "whyMedusa": "Most mature opensource e-commerce engine, headless by design, active community",
+    "whyStrapi": "Flexible content modeling, developer-friendly, large plugin ecosystem",
+    "whyMeiliSearch": "Sub-millisecond search, easy to setup, excellent DX",
+    "whyNuxt": "SEO benefits, Vue ecosystem, excellent for e-commerce",
+    "whyPnpm": "Faster, disk-efficient, strict dependency resolution",
+    "whyPostgreSQL": "ACID compliance, JSON support, mature ecosystem",
+    "whyDocker": "Consistent environments, easy scaling, microservices-ready"
+  },
+  
+  "developmentWorkflow": {
+    "versionControl": "Git",
+    "branching": "GitFlow",
+    "cicd": "GitHub Actions",
+    "codeReview": "Pull requests mandatory",
+    "environments": {
+      "development": "Local Docker Compose",
+      "staging": "Kubernetes cluster",
+      "production": "Kubernetes cluster + CDN"
+    },
+    "deploymentStrategy": "Blue-green deployment with automatic rollback"
+  },
+  
+  "scalability": {
+    "architecture": "Microservices-ready",
+    "horizontal": {
+      "frontend": "Multiple Nuxt instances behind load balancer",
+      "backend": "Multiple Medusa instances",
+      "database": "PostgreSQL replication (master-slave)",
+      "cache": "Redis cluster"
+    },
+    "vertical": {
+      "strategy": "Resource optimization first, then scale up",
+      "monitoring": "Prometheus + Grafana for resource tracking"
+    },
+    "cdn": "Edge caching for static assets and product images"
+  },
+  
+  "cost": {
+    "infrastructure": {
+      "hosting": "$50-200/month (depending on traffic)",
+      "cdn": "$0-50/month (Cloudflare free tier initially)",
+      "database": "Included in hosting",
+      "email": "$10-30/month",
+      "monitoring": "$0 (self-hosted opensource tools)"
+    },
+    "development": {
+      "licenses": "$0 (all opensource)",
+      "apis": "$0-100/month (depending on transaction volume)",
+      "total": "Minimal recurring costs"
+    },
+    "advantages": "Significantly lower than proprietary solutions (Shopify Plus, Magento Commerce)"
+  }
+}
